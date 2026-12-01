@@ -2,7 +2,14 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>にゃんリズム！ α</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#180e32;color:white;font-family:system-ui,"Arial Rounded MT Bold",sans-serif;overscroll-behavior:none}button{font:inherit;color:inherit;cursor:pointer}#app{height:100dvh;min-height:320px;max-width:1800px;margin:auto;display:flex;flex-direction:column;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 20%,#aa53d9 0,#57277f 28%,#21133e 70%)}header{display:flex;align-items:center;gap:12px;padding:9px 16px;z-index:4;background:#231136d9;border-bottom:1px solid #f9a5ff80;box-shadow:0 0 22px #ec7bf477}.logo{font-size:clamp(19px,3vw,37px);font-weight:1000;white-space:nowrap;letter-spacing:-.08em;color:#ffea72;text-shadow:0 3px #a32d88,2px 0 #a32d88,-2px 0 #a32d88,0 0 12px #ff79db}.logo span{color:#8af7ff}.logo small{display:block;text-align:center;font-size:9px;letter-spacing:.1em;color:white}.track{flex:1;min-width:0;border:1px solid #f5a8ff99;border-radius:30px;padding:7px 12px;background:#35174d;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:clamp(10px,1.5vw,16px)}#song{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#clock{white-space:nowrap}#pause{border:2px solid #ffb7f8;border-radius:50%;width:42px;height:42px;background:#b344b9;box-shadow:0 0 14px #ff8fe7;font-weight:900;flex:none}#stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;background:repeating-conic-gradient(from 12deg at 50% 16%,#ffaeef15 0deg 10deg,transparent 10deg 30deg)}#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 26%,#fa82e760,transparent 28%),radial-gradient(circle at 85% 40%,#60eaff50,transparent 30%),linear-gradient(0deg,#ed88f52c,transparent 40%);pointer-events:none}#stage.fever{background-color:#7a3277}#stage.bonus{background-color:#ad357b}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;z-index:3}.scorebox,.combobox{position:absolute;top:2%;padding:4px 13px;background:linear-gradient(135deg,#301442e0,#7c337a91);border:1px solid #f8a2ff9e;border-radius:15px;box-shadow:0 0 15px #e78aff66}.scorebox{left:1.3%}.combobox{right:1.3%;text-align:right}.label{font-size:clamp(10px,1.35vw,17px);font-weight:900;color:#ffe1f5;letter-spacing:.07em}#score,#combo{font-size:clamp(21px,4vw,61px);line-height:1.03;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 2px #c83b99,0 0 13px #ff6adf}#combo{color:#ffef9c}#best{font-size:11px;font-weight:800;color:#ffd3f9}.feverbox{position:absolute;left:2%;bottom:5%;width:19%;max-width:230px;padding:9px;border:1px solid #ffb4ed;border-radius:14px;background:#331a4be8;box-shadow:0 0 18px #ff82df77}.meter{height:12px;background:#492959;border-radius:10px;overflow:hidden;margin-top:6px;border:1px solid #eaa4fa55}.meter i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#67eaff,#a9ed9e,#ffe676,#ff6ecf);border-radius:10px;box-shadow:0 0 10px #ffe9a2;transition:width .12s}#specials{position:absolute;right:2%;bottom:5%;display:flex;gap:5px;max-width:22%}.chip{width:clamp(32px,5.3vw,78px);text-align:center;border-radius:12px;padding:5px 2px;background:#3d235bde;border:1px solid #e6a1ff;color:#fff;font-size:clamp(8px,1vw,12px);font-weight:800;box-shadow:0 0 12px #db6bff77}.chip b{display:block;font-size:clamp(17px,3vw,35px)}.chip.on{background:#e63aa8;box-shadow:0 0 25px #fff5a4}.cat{position:absolute;z-index:1;width:clamp(42px,9vw,125px);height:auto;filter:drop-shadow(0 0 8px #ffb9ef88);pointer-events:none;transform-origin:50% 93%;animation:wiggle var(--beat,.36s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}.cat svg{width:100%;height:auto;display:block}.pod{position:absolute;z-index:0;width:clamp(55px,12vw,170px);height:clamp(18px,3vw,42px);border-radius:50%;background:linear-gradient(#ffb9fc,#c44bdb 45%,#6d2fa6);border:2px solid #ffe3ff;box-shadow:0 0 18px #ed8dff,inset 0 -8px 0 #7137a8;pointer-events:none}.pod:after{content:"✦　✦　✦";display:block;text-align:center;color:#fff8b7;font-size:clamp(7px,1.5vw,18px);text-shadow:0 0 7px white}.dj{position:absolute;left:50%;top:0;transform:translateX(-50%);width:clamp(75px,13vw,180px);z-index:1;filter:drop-shadow(0 0 20px #ff9bfb);pointer-events:none}.dj svg{width:100%;display:block}.disco{position:absolute;left:30%;top:0;font-size:clamp(23px,5vw,65px);filter:drop-shadow(0 0 12px #fff);animation:wiggle 1s alternate infinite}.star{position:absolute;color:#fff1a2;text-shadow:0 0 12px #fff,0 0 22px #ff8de8;animation:twinkle 1s infinite alternate;pointer-events:none}.overlay{position:absolute;inset:0;z-index:8;background:#170d32a8;display:grid;place-items:center;padding:12px;backdrop-filter:blur(3px)}.overlay[hidden]{display:none}.panel{width:min(440px,94%);text-align:center;border:2px solid #fcb0ff;border-radius:25px;padding:clamp(12px,3vh,28px);background:linear-gradient(150deg,#512367f5,#241740fa);box-shadow:0 0 35px #ff81e78a,inset 0 0 24px #b15bd52d}.panel h1{font-size:clamp(25px,5vw,43px);margin:0 0 8px;color:#ffe876;text-shadow:0 2px #c444a0,0 0 15px #f77cdb}.panel p{font-size:13px;line-height:1.65;margin:8px 0;color:#f8dff8}.primary{border:2px solid #fff4c4;border-radius:30px;padding:12px 25px;margin:8px 0;background:linear-gradient(100deg,#fc71b7,#aa76f9,#4fcfe9);box-shadow:0 0 16px #f7b8ff;font-size:20px;font-weight:1000;width:100%;text-shadow:0 2px #7b4da0}.secondary{border:1px solid #e9aefc;border-radius:18px;background:#4e2e73;padding:8px 14px;margin:3px;font-size:12px}.panel input{width:100%;background:#29193d;color:white;border:1px solid #b78adc;border-radius:9px;padding:7px;text-align:center;font:inherit}.details{font-size:12px;color:#ffe6fb;line-height:1.6}.tiny{font-size:10px;color:#dbc2ee}#banner{position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);z-index:4;text-align:center;pointer-events:none;font-weight:1000;color:#fff4a6;font-size:clamp(23px,5vw,64px);line-height:1;text-shadow:0 3px #c438a4,0 0 16px #ff9dea;opacity:0;white-space:nowrap}#banner small{display:block;font-size:.34em;margin-top:8px;color:#fff}footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 12px;background:#25153b;font-size:10px;color:#e6caee}footer a{color:#ffe6a3}.off{animation:none!important}@keyframes wiggle{from{transform:rotate(-8deg) translateX(-3px)}to{transform:rotate(8deg) translateX(3px)}}@keyframes twinkle{from{opacity:.32;transform:scale(.7)}to{opacity:1;transform:scale(1.15)}}@media(max-aspect-ratio:4/5){header{padding:6px;gap:5px}.track{padding:5px}.logo small{display:none}.cat{width:clamp(34px,13vw,80px)}.pod{width:17vw}.scorebox,.combobox{padding:4px 7px;top:1%}.feverbox{left:2%;bottom:1%;width:35%}#specials{right:2%;bottom:1%;max-width:45%}.chip{width:12vw}.dj{top:8%;width:25vw}.disco{left:19%;top:10%}#banner{top:40%}footer{padding:3px 6px}}@media(prefers-reduced-motion:reduce){.cat,.star,.disco{animation:none}}
-</style></head><body><div id="app"><header><div class="logo">にゃん<span>リズム！</span><small>NYAN RHYTHM • α 0.2</small></div><div class="track"><span id="song">♪ ぴこぴこにゃんビート</span><span id="clock">BPM 168　0:00 / 1:30</span></div><button id="pause" aria-label="一時停止">Ⅱ</button></header><main id="stage"><div class="disco">🪩</div><div id="decor"></div><div class="dj" id="dj"></div><canvas id="board" aria-label="4レーンのリズムゲーム"></canvas><div id="hud"><div class="scorebox"><div class="label">♛ SCORE</div><div id="score">0</div><div id="best">BEST 0</div></div><div class="combobox"><div class="label">COMBO 🐾</div><div id="combo">0</div></div><div class="feverbox"><div class="label" id="flabel">FEVER 0%</div><div class="meter"><i id="fill"></i></div></div><div id="specials"><div class="chip" id="chip0"><b>🎹</b>グリッサンド</div><div class="chip" id="chip1"><b>🐾</b>パンチ</div><div class="chip" id="chip2"><b>🐈</b>パレード</div></div></div><div id="banner"></div><div id="overlay" class="overlay"><div class="panel"><h1 id="heading">にゃんリズム！</h1><p id="desc">ピコピコ音楽 × にゃんこ × 爆発的爽快感！<br>90秒間、肉球をパタパタ叩こう。<br>虹色ノーツでスペシャル発動！</p><div id="seedbox"><input id="seed" maxlength="48" placeholder="曲のシード（空欄でランダム）" aria-label="曲のシード"></div><button id="start" class="primary">▶ あそぶ！</button><button id="again" class="secondary" hidden>同じ曲でもう一回</button><div class="details" id="help">PC：D / F / J / K または ← ↓ ↑ →<br>スマホ：肉球をタップ・特殊時はスライド<br>グリッサンド：横に往復／パンチ：連打／パレード：画面をなぞる</div><p class="tiny" id="player">ゲスト • 開発α版 / ランキング送信なし</p></div></div></main><footer><span>🐾 にゃんシリーズ　α 0.2</span><span id="seedlabel">SEED —</span><a href="https://anmilited.github.io/nyan-portal/" target="_blank" rel="noopener">ポータル</a><button id="fx" class="secondary" style="padding:2px 7px;margin:0">演出：強</button></footer></div>
+.cat.illustrated{
+  background-image:url("assets/concert-kittens.webp");
+  background-size:400% 300%;
+  background-position:var(--dance-frame,0%) var(--coat,0%);
+  animation:none;
+}
+.cat.illustrated svg{visibility:hidden}
+</style></head><body><div id="app"><header><div class="logo">にゃん<span>リズム！</span><small>NYAN RHYTHM • α 0.3</small></div><div class="track"><span id="song">♪ ぴこぴこにゃんビート</span><span id="clock">BPM 168　0:00 / 1:30</span></div><button id="pause" aria-label="一時停止">Ⅱ</button></header><main id="stage"><div class="disco">🪩</div><div id="decor"></div><div class="dj" id="dj"></div><canvas id="board" aria-label="4レーンのリズムゲーム"></canvas><div id="hud"><div class="scorebox"><div class="label">♛ SCORE</div><div id="score">0</div><div id="best">BEST 0</div></div><div class="combobox"><div class="label">COMBO 🐾</div><div id="combo">0</div></div><div class="feverbox"><div class="label" id="flabel">FEVER 0%</div><div class="meter"><i id="fill"></i></div></div><div id="specials"><div class="chip" id="chip0"><b>🎹</b>グリッサンド</div><div class="chip" id="chip1"><b>🐾</b>パンチ</div><div class="chip" id="chip2"><b>🐈</b>パレード</div></div></div><div id="banner"></div><div id="overlay" class="overlay"><div class="panel"><h1 id="heading">にゃんリズム！</h1><p id="desc">ピコピコ音楽 × にゃんこ × 爆発的爽快感！<br>90秒間、肉球をパタパタ叩こう。<br>虹色ノーツでスペシャル発動！</p><div id="seedbox"><input id="seed" maxlength="48" placeholder="曲のシード（空欄でランダム）" aria-label="曲のシード"></div><button id="start" class="primary">▶ あそぶ！</button><button id="again" class="secondary" hidden>同じ曲でもう一回</button><div class="details" id="help">PC：D / F / J / K または ← ↓ ↑ →<br>スマホ：肉球をタップ・特殊時はスライド<br>グリッサンド：横に往復／パンチ：連打／パレード：画面をなぞる</div><p class="tiny" id="player">ゲスト • 開発α版 / ランキング送信なし</p></div></div></main><footer><span>🐾 にゃんシリーズ　α 0.3</span><span id="seedlabel">SEED —</span><a href="https://anmilited.github.io/nyan-portal/" target="_blank" rel="noopener">ポータル</a><button id="fx" class="secondary" style="padding:2px 7px;margin:0">演出：強</button></footer></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), stage=$('stage'), canvas=$('board'), ctx=canvas.getContext('2d'), colors=['#ff78c9','#65e6ff','#ffe16a','#c695ff'], keys=['D','F','J','K'], specialNames=['にゃんグリッサンド！','でかにゃんパンチ！','こねこパレード！'];
@@ -10,9 +17,54 @@ const catSVG=(c,patch,dj=false)=>'<svg viewBox="0 0 100 110" xmlns="http://www.w
 const fur=[['#fff9f5','#e8b6c5'],['#f4bd83','#c77c55'],['#b6b1d1','#827b9a'],['#625675','#40374e'],['#fff4df','#e4a46d']];
 $('dj').innerHTML=catSVG('#fff8f8','#c1a0d1',true);
 for(let i=0;i<12;i++){let p=document.createElement('div'),c=document.createElement('div'),f=fur[i%fur.length];p.className='pod';c.className='cat';c.innerHTML=catSVG(...f);c.style.setProperty('--delay',(-i*.065)+'s');$('decor').append(p,c);}
+const kittenAtlas=new Image();
+const dancers=Array.from(document.querySelectorAll('.cat'));
+let lastDanceFrame=-1;
+kittenAtlas.onload=()=>{
+  dancers.forEach((cat,i)=>{
+    cat.style.setProperty('--coat',(i+Math.floor(i/6))%2?'50%':'0%');
+    cat.classList.add('illustrated');
+  });
+};
+kittenAtlas.src='assets/concert-kittens.webp';
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function danceToBeat(t){
+  const beat=song?.beat||.36;
+  const frame=reducedMotion.matches?1:Math.floor(Math.max(0,t)*2/beat)%4;
+  if(frame===lastDanceFrame)return;
+  lastDanceFrame=frame;
+  stage.style.setProperty('--dance-frame',frame*100/3+'%');
+}
+function paintRunner(x,y,width,time,direction){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(direction,1);
+  if(kittenAtlas.complete&&kittenAtlas.naturalWidth){
+    const cell=kittenAtlas.naturalWidth/4;
+    const frame=Math.floor(time*(fx?12:8))%4;
+    ctx.drawImage(kittenAtlas,frame*cell,2*cell,cell,cell,-width/2,-width*.78,width,width);
+  }else{
+    ctx.font=width*.72+'px system-ui';ctx.textAlign='center';ctx.fillText('🐈',0,0);
+  }
+  ctx.restore();
+}
 for(let i=0;i<28;i++){let e=document.createElement('span');e.className='star';e.textContent=i%3?'✦':'♪';e.style.cssText='left:'+((i*37)%97)+'%;top:'+((i*23)%94)+'%;font-size:'+(12+i%4*7)+'px;animation-delay:'+(-i*.17)+'s';$('decor').append(e)}
 let W,H,dpr,layout,AC=null,master=null,origin=0,scheduled=0,song=null,state='menu',pausedAt=0,score=0,combo=0,maxCombo=0,just=0,hits=0,miss=0,fever=0,feverEnd=0,bonus=null,particles=[],judges=[],flashes=[0,0,0,0],pointer=new Map(),lastCatch=-99,lastFrame=0,fx=true,noise=null,portalPlayer=null,runPlayer=null;
-function resize(){W=stage.clientWidth;H=stage.clientHeight;dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);let portrait=W/H<.83;layout={top:H*(portrait?.24:.16),hit:H*(portrait?.76:.77),bottom:H*(portrait?.9:.98),topW:W*(portrait?.47:.32),botW:W*(portrait?.91:.63),portrait};let cats=[...document.querySelectorAll('.cat')],pods=[...document.querySelectorAll('.pod')];cats.forEach((c,i)=>{let side=i<6?0:1,j=i%6;let x=portrait?(side?84:2)+(j%2)*3:(side?77:2)+(j%3)*6;let y=portrait?25+Math.floor(j/2)*15+(j%2)*5:18+Math.floor(j/3)*29+(j%3)*7;c.style.left=x+'%';c.style.top=y+'%';let p=pods[i];p.style.left='calc('+x+'% - 1vw)';p.style.top='calc('+y+'% + '+(portrait?'11vw':'7vw')+')';if(portrait&&j%2===1){c.style.display='none';p.style.display='none'}else{c.style.display='';p.style.display=''}})}
+function resize(){W=stage.clientWidth;H=stage.clientHeight;dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);let portrait=W/H<.83;layout={top:H*(portrait?.24:.16),hit:H*(portrait?.76:.77),bottom:H*(portrait?.9:.98),topW:W*(portrait?.47:.32),botW:W*(portrait?.91:.63),portrait};const pods=document.querySelectorAll('.pod');
+  dancers.forEach((cat,i)=>{
+    const right=i>=6,j=i%6;
+    const tier=portrait?Math.floor(j/2):Math.floor(j/3);
+    const y=H*((portrait?.29:.22)+tier*(portrait?.205:.31)+(portrait?0:(j%3)*.045));
+    const outer=geom(y).l;
+    const size=Math.min(120,H*.19,outer*(portrait?.78:.49));
+    const x=portrait?outer*.47:outer*(.23+.27*(j%3));
+    const center=right?W-x:x,pod=pods[i];
+    const visible=!portrait||j%2===0;
+    cat.style.display=pod.style.display=visible?'':'none';
+    Object.assign(cat.style,{left:(center-size/2)+'px',top:(y-size*.96)+'px',width:size+'px',height:size+'px'});
+    Object.assign(pod.style,{left:(center-size*.46)+'px',top:(y-size*.045)+'px',width:size*.92+'px',height:size*.22+'px'});
+  });
+}
 new ResizeObserver(resize).observe(stage);resize();
 function hash(s){let h=2166136261;for(const c of s){h=Math.imul(h^c.charCodeAt(0),16777619)}return h>>>0}
 function rng(seed){let a=hash(seed);return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
@@ -54,6 +106,7 @@ function catchBonus(x,y,old={x,y}){
   if(t>=b.end)return;
   const punch=b.type===1, keyboard=geom(layout.hit);
   if(punch){x=W/2;y=H*.52;b.impact=t}
+  if(x!==b.catX)b.direction=x>b.catX?1:-1;
   b.catX=x;b.catY=y;
   const dx=x-old.x,dy=y-old.y,length2=dx*dx+dy*dy;
   let caught=0;
@@ -87,14 +140,14 @@ function drawBonus(t){
   ctx.save();
   ctx.fillStyle='#22123c99';ctx.fillRect(0,layout.top,W,layout.bottom-layout.top);
   if(b.type===2){
-    ctx.font=Math.max(17,size*.056)+'px system-ui';ctx.textAlign='center';
+    ctx.globalAlpha=.9;
     for(let i=0;i<20;i++){
       const phase=(elapsed*(.52+i%4*.09)+i*.381966)%1;
       const x=((i%2?1-phase:phase)*1.14-.07)*W;
       const y=H*(.29+(i%7)*.067)+Math.sin(elapsed*20+i)*4;
-      ctx.save();ctx.translate(x,y);ctx.scale(i%2?1:-1,1);
-      ctx.fillText(i%3?'🐈':'🐈‍⬛',0,0);ctx.restore();
+      paintRunner(x,y,Math.max(26,size*(.074+(i%7)*.006)),elapsed+i*.11,i%2?-1:1);
     }
+    ctx.globalAlpha=1;
   }
   if(b.type===0){
     for(let i=0;i<8;i++){
@@ -126,7 +179,7 @@ function drawBonus(t){
     if(pulse){ctx.strokeStyle='#fff2ac';ctx.lineWidth=2+8*pulse;ctx.globalAlpha=pulse;
       ctx.beginPath();ctx.ellipse(W/2,H*.55,size*(.3+.27*(1-pulse)),size*(.18+.17*(1-pulse)),0,0,2*Math.PI);ctx.stroke();}
   }else if(b.type===2){
-    ctx.font=Math.max(28,size*.09)+'px system-ui';ctx.textAlign='center';ctx.fillText('🐈',b.catX,b.catY);
+    paintRunner(b.catX,b.catY,Math.max(46,size*.155),elapsed,b.direction||1);
   }
   ctx.restore();ctx.save();ctx.font='1000 '+Math.min(32,W*.058)+'px system-ui';
   ctx.textAlign='center';ctx.fillStyle='#fff1a4';
@@ -145,6 +198,6 @@ function draw(t,dt){ctx.clearRect(0,0,W,H);let {top,hit,bottom,topW,botW}=layout
 for(let l=0;l<4;l++){let x=laneX(l,hit),y=(hit+bottom)/2,r=Math.min(gh.w/4*.41,(bottom-hit)*.42);ctx.save();ctx.shadowColor=colors[l];ctx.shadowBlur=fx?20:0;let g=ctx.createRadialGradient(x-r*.3,y-r*.45,0,x,y,r*1.2);g.addColorStop(0,'#fff5ff');g.addColorStop(.24,colors[l]);g.addColorStop(1,'#75428e');ctx.fillStyle=g;ctx.strokeStyle='#fff0ff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y,r,r*.83,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();paw(x,y,r*.046,'#fff3ff',false);ctx.fillStyle='#ffffffcf';ctx.font='bold '+Math.max(10,r*.27)+'px system-ui';ctx.textAlign='center';ctx.fillText(keys[l],x,y+r*.98);if(flashes[l]>t)burst(x,hit,colors[l],2)}
 if(bonus)drawBonus(t);
 for(let p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=120*dt;if(p.life<=0)continue;ctx.globalAlpha=Math.min(1,p.life/.3);ctx.fillStyle=p.c;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.life*4);ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);ctx.restore()}particles=particles.filter(p=>p.life>0);ctx.globalAlpha=1;for(let j of judges){j.life-=dt;j.y-=dt*48;if(j.life<=0)continue;ctx.globalAlpha=Math.min(1,j.life/.18);ctx.textAlign='center';ctx.font='1000 '+Math.min(26,W*.045)+'px system-ui';ctx.lineWidth=5;ctx.strokeStyle='#a53793';ctx.strokeText(j.text,j.x,j.y);ctx.fillStyle=j.c;ctx.fillText(j.text,j.x,j.y);ctx.font='bold 15px system-ui';ctx.fillText('+'+j.points.toLocaleString(),j.x,j.y+18)}judges=judges.filter(j=>j.life>0);ctx.globalAlpha=1}
-function frame(ms){let dt=Math.min(.05,(ms-lastFrame)/1000||0);lastFrame=ms;let t=state==='menu'?ms/1000:state==='end'?90:state==='paused'?pausedAt:now();if(state==='play'){if(bonus&&t>=bonus.end){bonus=null;announce('にゃん！','通常プレイへ')}for(let n of song.notes){if(!n.done&&t>n.t+.35){n.done=true;if(bonus){addScore(350)}else{miss++;combo=0}}}if(t>=90)end();hud(t);if(t>Number($('banner').dataset.until||0))$('banner').style.opacity=0}draw(t,state==='paused'?0:dt);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function frame(ms){let dt=Math.min(.05,(ms-lastFrame)/1000||0);lastFrame=ms;let t=state==='menu'?ms/1000:state==='end'?90:state==='paused'?pausedAt:now();if(state==='play'){if(bonus&&t>=bonus.end){bonus=null;announce('にゃん！','通常プレイへ')}for(let n of song.notes){if(!n.done&&t>n.t+.35){n.done=true;if(bonus){addScore(350)}else{miss++;combo=0}}}if(t>=90)end();hud(t);if(t>Number($('banner').dataset.until||0))$('banner').style.opacity=0}danceToBeat(t);draw(t,state==='paused'?0:dt);requestAnimationFrame(frame)}requestAnimationFrame(frame);
 (async()=>{try{let sdk=await import('https://anmilited.github.io/nyan-portal/portal-sdk.js');portalPlayer=await sdk.getPortalPlayer();if(portalPlayer)$('player').textContent=portalPlayer.nickname+' • 開発α版 / ランキング送信なし'}catch(e){/* ゲストで継続 */}})();
 </script></body></html>
